@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jhay Cris Anino — Portfolio</title>
+  <link href="  " rel="stylesheet"/>
+  <style>
+    /* ─── RESET ─── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    
+
+    /* ─── VARIABLES ─── */
+    :root {
+      --bg: #08090e;
+      --glass: rgba(18, 20, 30, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.06);
+      --text: #e2e4ea;
+      --text-dim: #6e7280;
+      --accent: #22d3a0;
+      --accent-dim: rgba(34, 211, 160, 0.15);
+      --accent-glow: rgba(34, 211, 160, 0.35);
+      --radius: 20px;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    /* ─── BASE ─── */
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 24px 60px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ─── AMBIENT BLOBS ─── */
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .blob-1 {
+      width: 500px;
+      height: 500px;
+      background: #1a3a2a;
+      top: -120px;
+      left: -150px;
+    }
+
+    .blob-2 {
+      width: 400px;
+      height: 400px;
+      background: #0a2a3a;
+      bottom: -100px;
+      right: -100px;
+    }
+
+    .blob-3 {
+      width: 300px;
+      height: 300px;
+      background: #1f1a3a;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ─── CONTAINER ─── */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ─── GLASS CARD ─── */
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.5s cubic-bezier(.22,.68,0,1.2) forwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.12s; }
+    .card:nth-child(3) { animation-delay: 0.19s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── CARD HEADING ─── */
+    .card-heading {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .heading-num {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-glow);
+      border-radius: 6px;
+      padding: 2px 7px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ══════════════════════════════
+       TOP ROW
+       ══════════════════════════════ */
+    .grid-top {
+      display: grid;
+      grid-template-columns: 240px 1fr 200px;
+      gap: 16px;
+    }
+
+    /* ── Profile ── */
+    .card-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 32px 20px;
+      min-height: 280px;
+      justify-content: center;
+    }
+
+    .profile-avatar-wrap {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      margin-bottom: 18px;
+    }
+
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+      background: #2a2a35;
+      border: 2px solid var(--glass-border);
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), transparent 60%);
+      z-index: 0;
+    }
+
+    .profile-name {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .profile-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 3px 10px;
+    }
+
+    /* ── Info ── */
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .info-role {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .role-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent-glow);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .info-location {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+    }
+
+    .info-about {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .info-socials {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent-glow);
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    /* ── University ── */
+    .card-uni {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 16px;
+      min-height: 280px;
+    }
+
+    .uni-logo {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #c17f24, #a06a1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .uni-label {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .uni-degree {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 3px 9px;
+    }
+
+    /* ══════════════════════════════
+       MIDDLE ROW
+       ══════════════════════════════ */
+    .grid-mid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* ── Experience ── */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .exp-entry {
+      padding-left: 16px;
+      border-left: 2px solid var(--glass-border);
+      transition: border-color 0.2s;
+    }
+
+    .exp-entry:hover {
+      border-color: var(--accent);
+    }
+
+    .exp-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .exp-badge {
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-glow);
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+
+    .exp-date {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    .exp-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .exp-sub {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* ── Tech Stack ── */
+    .tech-group {
+      margin-bottom: 16px;
+    }
+
+    .tech-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .tech-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-tag {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      transition: all 0.2s;
+    }
+
+    .tech-tag:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent-glow);
+      color: var(--accent);
+    }
+
+    /* ══════════════════════════════
+       BOTTOM ROW
+       ══════════════════════════════ */
+    .grid-bot {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 0.7fr;
+      gap: 16px;
+    }
+
+    /* ── Projects ── */
+    .project-entry {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .project-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .project-entry:first-of-type {
+      padding-top: 0;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .project-name {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .project-arrow {
+      font-size: 1rem;
+      color: var(--text-dim);
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .project-entry:hover .project-arrow {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+
+    .project-desc {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .project-tags span {
+      font-size: 0.62rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-glow);
+      border-radius: 5px;
+      padding: 2px 7px;
+    }
+
+    /* ── Hobbies ── */
+    .hobby-row {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hobby-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .hobby-icon {
+      font-size: 1.2rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hobby-item h4 {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .hobby-item p {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+      font-weight: 300;
+    }
+
+    /* ── Certifications ── */
+    .card-certs {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .cert-entry {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .cert-entry:first-of-type {
+      padding-top: 0;
+    }
+
+    .cert-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cert-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-glow);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .cert-entry h4 {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .cert-entry p {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+       ══════════════════════════════ */
+    @media (max-width: 860px) {
+      .grid-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .card-uni {
+        grid-column: span 2;
+        flex-direction: row;
+        gap: 20px;
+        min-height: auto;
+        justify-content: center;
+      }
+
+      .grid-bot {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .card-certs {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 24px 14px 48px; }
+
+      .grid-top,
+      .grid-mid,
+      .grid-bot {
+        grid-template-columns: 1fr;
+      }
+
+      .card-uni {
+        grid-column: 1;
+      }
+
+      .card-certs {
+        grid-column: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="container">
+
+    <!-- ══ TOP ROW ══ -->
+    <div class="grid-top">
+
+      <!-- Profile Card -->
+      <div class="card card-profile">
+        <div class="profile-avatar-wrap">
+          <img class="profile-avatar" src="jhay.jpg" alt="Jhay Cris"/>
+          <span class="avatar-ring"></span>
+        </div>
+        <h1 class="profile-name">Jhay Cris<br/>Anino<br/></h1>
+        <span class="profile-tag">He / Him</span>
+      </div>
+
+      <!-- Info Card -->
+      <div class="card card-info">  
+        <div class="info-role">
+          <span class="role-dot"></span>
+          <span>Student Frontend Developer</span>
+        </div>
+        <p class="info-location">📍 Davao City, Philippines</p>             
+<p class="info-about">
+  BS Information Technology Student in University of Mindanao,I am currently Learning CSS,HTML,LARAVEL,BOOTSTRAP"
+</p>
+
+        <div class="info-socials">
+          
+          <a href="https://github.com/crizzyy26" class="social-btn">gh</a>
+          <a href="https://www.instagram.com/crizzylangtogar/?next" class="social-btn">ig</a>
+          <a href="https://www.facebook.com/jhaycris.anino" class="social-btn">fb </a>
+        </div>
+      </div>
+
+      <!-- University Card -->
+      <div class="card card-uni">
+       <img class="profile-avatar" src="University_of_Mindanao_Logo.png" alt="Jhay Cris"/>
+        <p class="uni-label">University of<br/>Mindanao</p>
+        <span class="uni-degree">BS Information Technology</span>
+      </div>
+
+    </div>
+
+    <!-- ══ MIDDLE ROW ══ -->
+    <div class="grid-mid">
+
+      <!-- Experience -->
+      <div class="card card-exp">
+        <h2 class="card-heading"><span class="heading-num">01</span> Experience</h2>
+        <div class="exp-list">
+          <div class="exp-entry">
+            <div class="exp-meta">
+              <span class="exp-badge">Current</span>
+              <span class="exp-date"> – </span>
+            </div>
+            <h3 class="exp-title">TO BE CONTINUED</h3>
+            <p class="exp-sub"></p>
+          </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="card card-tech">
+        <h2 class="card-heading"><span class="heading-num">02</span> Tech Stack</h2>
+        <div class="tech-group">
+          <span class="tech-label">Frontend</span>
+          <div class="tech-tags">
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">html</span>
+            <span class="tech-tag">Css</span>
+            <span class="tech-tag">Bootstrap</span>
+
+          </div>
+        </div>
+        <div class="tech-group">
+          <span class="tech-label">Backend</span>
+          <div class="tech-tags">
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">Php</span>
+          
+        </div>
+        <div class="tech-group">
+          <span class="tech-label">Tools</span>
+          <div class="tech-tags">
+            <span class="tech-tag">Git</span>
+            <span class="tech-tag">GitHub</span>
+            <span class="tech-tag">VsCode</span>
+           
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══ BOTTOM ROW ══ -->
+    <div class="grid-bot">
+
+      
+
+      <!-- Hobbies -->
+      <div class="card card-hobbies">
+        <h2 class="card-heading"><span class="heading-num">04</span> Hobbies</h2>
+        <div class="hobby-row">
+          <div class="hobby-item">
+           
+          </div>
+          <div class="hobby-item">
+            <span class="hobby-icon">🏀</span>
+            <div>
+              <h4>Sports &amp; Gaming</h4>
+              <p>Basketball, the NBA, and video games to unwind.</p>
+            </div>
+          </div>
+          <div class="hobby-item">
+            <span class="hobby-icon">🎵</span>
+            <div>
+              <h4>Music &amp; Movies</h4>
+              <p>Pop,  Exb and Action movies.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</body>
+</html>
